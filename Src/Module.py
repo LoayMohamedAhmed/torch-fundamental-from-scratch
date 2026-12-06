@@ -40,7 +40,7 @@ class module:
                   param_discover(layer , f"{prefix}{layer_name}.")
       
             for k, val in module.state_dict().items():
-                  print(K)
+                  print(k)
                   param[f"{prefix}{k}"] = val 
                     
         param_discover(self)          
