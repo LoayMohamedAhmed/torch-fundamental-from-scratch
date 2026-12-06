@@ -73,8 +73,9 @@ class module:
         def recursive_name(module, prefix = ''):
             for layer_name , layer in module._modules.items():
                 recursive_name(layer, f'{prefix}.{layer_name }')
-
-            layers[id(module)] = prefix
+            
+            if len(module._modules) == 0:
+               layers[id(module)] = prefix
         recursive_name(self, 'model')
         return layers
 
