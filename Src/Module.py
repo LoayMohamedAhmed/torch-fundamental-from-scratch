@@ -36,7 +36,7 @@ class module:
         param = {}
         def param_discover(module,prefix = ""):
             for layer_name,layer in module._modules.items():
-                  print('i\'m here')
+                  print(layer_name)
                   param_discover(layer , f"{prefix}{layer_name}.")
       
             for k, val in module.state_dict().items():
