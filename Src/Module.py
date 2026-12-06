@@ -1,5 +1,6 @@
 import torch
 import numpy as np
+import pandas as pd
 
 class module:
     def __init__(self):
@@ -51,3 +52,43 @@ class module:
                       
           param_discover(self)          
           return param
+    
+    def parameters(self):
+        # this function assign each layer weight with a layer index+layer weight
+        # 0.W , 0.0.W, 0.0.b for hierachical structure 
+        params = []
+        def param_discover(module):
+            for layer in module._modules.values():
+                  param_discover(layer)
+              
+            if len(module._modules) == 0:
+                for param in module.parameters():
+                        params.append(param) 
+            
+        param_discover(self)          
+        return params
+    
+    def summary(self,input_size):
+        total_param = 0
+        summary = pd.DataFrame({'Layer_type':[],'output shape':[],'#parameters':[]})
+        X = torch.rand((1,*input_size))
+        self.eval()
+        def recursive_summary(module , prefix = ""):
+            nonlocal X , total_param
+            if len(module._modules) == 0:
+                with torch.no_grad():
+                      X = layer(X)
+            no_param = int(np.sum([p.numel()  for p in module.parameters() if p.requires_grad]))
+            layer_type = prefix + f' ({module.__class__.__name__})'
+            dim = ' , '.join([str(X.shape[i]) for i in range(1,len(X.shape))])
+            out_shape = '(nan , ' + f'{dim}' +' )'
+            summary.loc[len(summary)] = [ layer_type ,out_shape,no_param]
+            total_param+= no_param
+            for name , layer in module._modules.items():
+                recursive_summary(layer, f"{prefix}{name}.")
+           
+            
+        recursive_summary(self,'model.')
+        self.train()
+        #display(summary)
+        print( f"total  number of trained parameters: {total_param}")

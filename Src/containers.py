@@ -52,40 +52,38 @@ class Sequential(module):
     #     return self.out  
         
 
-    def parameters(self):
-        # this function assign each layer weight with a layer index+layer weight
-        # 0.W , 0.0.W, 0.0.b for hierachical structure 
-        params = []
-        def param_discover(module):
-            if isinstance(module , Sequential):
-                for i , layer in enumerate(module.layers):
-                    param_discover(layer)
-            else:
-                for param in module.parameters():
-                    params.append(param) 
+    # def parameters(self):
+    #     # this function assign each layer weight with a layer index+layer weight
+    #     # 0.W , 0.0.W, 0.0.b for hierachical structure 
+    #     params = []
+    #     def param_discover(module):
+    #         if isinstance(module , Sequential):
+    #             for i , layer in enumerate(module.layers):
+    #                 param_discover(layer)
+    #         else:
+    #             for param in module.parameters():
+    #                 params.append(param) 
                     
-        param_discover(self)          
-        return params
+    #     param_discover(self)          
+    #     return params
     
-    def summary(self,input_size):
-        total_param = 0
-        summary = pd.DataFrame({'Layer_type':[],'output shape':[],'#parameters':[]})
-        X = torch.rand((1,*input_size))
-        self.eval()
-        for layer in self.layers:
-            with torch.no_grad():
-                if isinstance(layer,BatchNorm2d):
-                    layer.state = 0
-                X = layer(X)
-            no_param = int(np.sum([p.numel() for p in layer.parameters()]))
-            layer_type = self.module_names[id(layer)]
-            dim = ' , '.join([str(X.shape[i]) for i in range(1,len(X.shape))])
-            out_shape = '(nan , ' + f'{dim}' +' )'
-            summary.loc[len(summary)] = [ layer_type ,out_shape,no_param]
-            total_param+= no_param
-        self.train()
-        display(summary)
-        print( f"total number of parameters: {total_param}")
+    # def summary(self,input_size):
+    #     total_param = 0
+    #     summary = pd.DataFrame({'Layer_type':[],'output shape':[],'#parameters':[]})
+    #     X = torch.rand((1,*input_size))
+    #     self.eval()
+    #     for layer in self.layers:
+    #         with torch.no_grad():
+    #             X = layer(X)
+    #         no_param = int(np.sum([p.numel()  for p in layer.parameters() if p.requires_grad]))
+    #         layer_type = self.module_names[id(layer)]
+    #         dim = ' , '.join([str(X.shape[i]) for i in range(1,len(X.shape))])
+    #         out_shape = '(nan , ' + f'{dim}' +' )'
+    #         summary.loc[len(summary)] = [ layer_type ,out_shape,no_param]
+    #         total_param+= no_param
+    #     self.train()
+    #     display(summary)
+    #     print( f"total number of parameters: {total_param}")
 
     def total_loss(self, data):
         total_loss = 0
