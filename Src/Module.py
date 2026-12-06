@@ -35,13 +35,13 @@ class module:
         # 0.W , 0.0.W, 0.0.b for hierachical structure 
         param = {}
         def param_discover(module,prefix = ""):
+            layer = None
             for layer_name,layer in module._modules.items():
                   print(layer_name)
                   param_discover(layer , f"{prefix}{layer_name}.")
-      
-            for k, val in module.state_dict().items():
-                  print(k)
-                  param[f"{prefix}{k}"] = val 
+            if layer is None:
+              for k, val in module.state_dict().items():
+                    param[f"{prefix}{k}"] = val 
                     
         param_discover(self)          
         return param
