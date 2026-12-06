@@ -44,7 +44,6 @@ class Conv2d(module):
         return handler
 
     def state_dict(self):
-        print('im, here')
         return {'weight':self.W} | ({'bias':self.b} if self.b is not None else {})
 
     def parameters(self):
