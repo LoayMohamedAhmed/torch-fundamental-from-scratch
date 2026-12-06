@@ -77,7 +77,7 @@ class module:
             nonlocal X , total_param
             if len(module._modules) == 0:
                 with torch.no_grad():
-                      X = layer(X)
+                      X = module(X)
             no_param = int(np.sum([p.numel()  for p in module.parameters() if p.requires_grad]))
             layer_type = prefix + f' ({module.__class__.__name__})'
             dim = ' , '.join([str(X.shape[i]) for i in range(1,len(X.shape))])
