@@ -90,5 +90,5 @@ class module:
             
         recursive_summary(self,'model.')
         self.train()
-        #display(summary)
+        display(summary)
         print( f"total  number of trained parameters: {total_param}")
