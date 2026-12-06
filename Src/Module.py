@@ -1,6 +1,5 @@
 import torch
 import numpy as np
-from Src.containers import Sequential
 
 class module:
   def __init__(self):

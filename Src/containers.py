@@ -51,20 +51,6 @@ class Sequential(module):
             self.out = layer(self.out)
         return self.out  
         
-    def state_dict(self):
-        # this function assign each layer weight with a layer index+layer weight
-        # 0.W , 0.0.W, 0.0.b for hierachical structure 
-        param = {}
-        def param_discover(module,prefix = ""):
-            if isinstance(module , Sequential):
-                for i , layer in enumerate(module.layers):
-                    param_discover(layer,f"{prefix}{i}.")
-            else:
-                for k, val in module.state_dict().items():
-                    param[f"{prefix}{k}"] = val 
-                    
-        param_discover(self)          
-        return param
 
     def parameters(self):
         # this function assign each layer weight with a layer index+layer weight
