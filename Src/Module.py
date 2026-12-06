@@ -85,6 +85,9 @@ class module:
                 out_shape = '(nan , ' + f'{dim}' +' )'
                 summary.loc[len(summary)] = [ layer_type ,out_shape,no_param]
                 total_param+= no_param
+            else:
+                layer_type = prefix + f' ({module.__class__.__name__})'
+                summary.loc[len(summary)] = [ layer_type ,' ',' ']
             for name , layer in module._modules.items():
                 recursive_summary(layer, f"{prefix}.{name}")
            
