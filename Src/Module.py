@@ -75,15 +75,16 @@ class module:
         self.eval()
         def recursive_summary(module , prefix = ""):
             nonlocal X , total_param
+            
             if len(module._modules) == 0:
                 with torch.no_grad():
                       X = module(X)
-            no_param = int(np.sum([p.numel()  for p in module.parameters() if p.requires_grad]))
-            layer_type = prefix + f' ({module.__class__.__name__})'
-            dim = ' , '.join([str(X.shape[i]) for i in range(1,len(X.shape))])
-            out_shape = '(nan , ' + f'{dim}' +' )'
-            summary.loc[len(summary)] = [ layer_type ,out_shape,no_param]
-            total_param+= no_param
+                no_param = int(np.sum([p.numel()  for p in module.parameters() if p.requires_grad]))
+                layer_type = prefix + f' ({module.__class__.__name__})'
+                dim = ' , '.join([str(X.shape[i]) for i in range(1,len(X.shape))])
+                out_shape = '(nan , ' + f'{dim}' +' )'
+                summary.loc[len(summary)] = [ layer_type ,out_shape,no_param]
+                total_param+= no_param
             for name , layer in module._modules.items():
                 recursive_summary(layer, f"{prefix}{name}.")
            
