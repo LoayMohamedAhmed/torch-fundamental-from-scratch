@@ -1,5 +1,6 @@
 import torch
 import numpy as np
+from Src.containers import Sequential
 
 class module:
   def __init__(self):
@@ -29,3 +30,17 @@ class module:
   def enable_grad(self):
     for p in self.parameters():
       p.requires_grad = True
+
+  def state_dict(self):
+        # this function assign each layer weight with a layer index+layer weight
+        # 0.W , 0.0.W, 0.0.b for hierachical structure 
+        param = {}
+        def param_discover(module,prefix = ""):
+            for layer_name,layer in module._modules.items():
+                      param_discover(layer , f"{prefix}{layer_name}.")
+            else:
+                for k, val in module.state_dict().items():
+                    param[f"{prefix}{k}"] = val 
+                    
+        param_discover(self)          
+        return param
