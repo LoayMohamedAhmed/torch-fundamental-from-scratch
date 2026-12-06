@@ -86,10 +86,10 @@ class module:
                 summary.loc[len(summary)] = [ layer_type ,out_shape,no_param]
                 total_param+= no_param
             for name , layer in module._modules.items():
-                recursive_summary(layer, f"{prefix}{name}.")
+                recursive_summary(layer, f"{prefix}.{name}")
            
             
-        recursive_summary(self,'model.')
+        recursive_summary(self,'model')
         self.train()
         display(summary)
         print( f"total  number of trained parameters: {total_param}")
