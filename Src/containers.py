@@ -17,8 +17,8 @@ class Sequential(module):
         self.module_names = {}
         # method inherited from module to enable gradient for parameters 
         self.enable_grad()
-        self.layer_names()
-        best_param = copy.deepcopy(self.state_dict())
+        #self.layer_names()
+        self.best_param = copy.deepcopy(self.state_dict())
        
 
     def save(self, path):
@@ -33,15 +33,15 @@ class Sequential(module):
             for key , tensor in param.items():
                 current_param[key].copy_(tensor)
 
-    def layer_names(self):
-        layers = {}
-        for layer in self.layers:
-            name = layer.__class__.__name__
-            if name in layers.keys():
-                layers[name]+=1
-            else:
-                layers[name] = 1
-            self.module_names[id(layer)] = name +' '+ str(layers[name])
+    # def layer_names(self):
+    #     layers = {}
+    #     for layer in self.layers:
+    #         name = layer.__class__.__name__
+    #         if name in layers.keys():
+    #             layers[name]+=1
+    #         else:
+    #             layers[name] = 1
+    #         self.module_names[id(layer)] = name +' '+ str(layers[name])
                 
         
         

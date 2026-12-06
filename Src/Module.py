@@ -68,6 +68,17 @@ class module:
         param_discover(self)          
         return params
     
+    def named_module(self):
+        layers = {}
+        def recursive_name(module, prefix = ''):
+            for layer_name , layer in module._modules.items():
+                recursive_name(layer, f'{prefix}.{layer_name }')
+
+            layers[id(module)] = prefix
+        recursive_name(self, 'model')
+        return layers
+
+
     def summary(self,input_size):
         total_param = 0
         summary = pd.DataFrame({'Layer_type':[],'output shape':[],'#parameters':[]})
