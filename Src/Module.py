@@ -37,7 +37,6 @@ class module:
         def param_discover(module,prefix = ""):
             layer = None
             for layer_name,layer in module._modules.items():
-                  print(layer_name)
                   param_discover(layer , f"{prefix}{layer_name}.")
             if layer is None:
               for k, val in module.state_dict().items():
