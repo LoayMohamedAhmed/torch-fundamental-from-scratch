@@ -76,11 +76,22 @@ class module:
                 recursive_name(layer, f'{prefix}.{layer_name }')
             
             if len(module._modules) == 0:
-               layers[id(module)] = prefix
+               layers[module] = prefix
         recursive_name(self, 'model')
         return layers
 
-
+    def module_leaf_layers(self):
+        # this function is used to get all the layers within the model with layer name as a key
+        # you can get the layer name from the summary of the model
+        layers = {}
+        def recursive_layers(module , prefix = ""):
+            for layer_name , child_layer in module._modules.items():
+                recursive_layers(child_layer , f"{prefix}.{layer_name}")
+            if len(module._modules) == 0:
+               layers[prefix] = module 
+        recursive_layers(self,'model')
+        return layers
+    
     def summary(self,input_size):
         total_param = 0
         summary = pd.DataFrame({'Layer_type':[],'output shape':[],'#parameters':[]})

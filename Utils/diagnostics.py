@@ -14,7 +14,6 @@ def dead_percentage_hook(name, dead_percent):
 
 def plot_gradient_flow(model , grad_norm , iterations_per_epochs, title,x_label = '', y_label = ''):
     grad_norm_array = np.array(grad_norm)
-    parameters_num = grad_norm_array.shape[0]
     epochs_num = grad_norm_array.shape[1] // iterations_per_epochs
 
     # truncate the gradient based on the number of iterartions per epoch to ignore the incomplete epochs where the number of iterations is smaller than the previouse epochs
@@ -27,7 +26,7 @@ def plot_gradient_flow(model , grad_norm , iterations_per_epochs, title,x_label 
     param_id = 0
     colors = plt.cm.tab20.colors
     
-    for layer_idx, layer in enumerate(model.layers):
+    for layer in model.module_leaf_layers().values():
         params = layer.parameters()
     
         if len(params) == 0:
@@ -63,7 +62,7 @@ def gradient_ascent(model, layer_idx,channel_idx,LR = 0.05,steps = 150, tv_weigh
     activation_out = {}
     def hook(module, input, output):
         activation_out['activation'] = output
-    handler = model.layers[layer_idx].register_forward_hook(hook)
+    handler = model.module_leaf_layers()[layer_idx].register_forward_hook(hook)
     
     for param in model.parameters():
         param.requires_grad = False
@@ -118,7 +117,7 @@ def grad_cam(model, layer_idx, img_ , cls_idx ):
     def hook(module,input,output):
         activation['target'] = output
         activation['target'].retain_grad()
-    handler = model.layers[layer_idx].register_forward_hook(hook)
+    handler = model.module_leaf_layers()[layer_idx].register_forward_hook(hook)
     output = model(img_)[0,cls_idx]
     activation['target'].grad = None
     output.backward()
