@@ -23,7 +23,7 @@ def display_layer_out(ax, layer_idx , model , image):
     out = {}
     def hook(module,input, output):
         out['target'] = output
-    target_layer = model.layers[layer_idx]
+    target_layer = model.module_leaf_layers()[layer_idx]
     hook_handel = target_layer.register_forward_hook(hook)
     with torch.no_grad():
         model(image)
