@@ -47,7 +47,7 @@ class Sequential(module):
         
     def __call__(self,X):
         self.out = X
-        for layer in self._modules().values():
+        for layer in self._modules.values():
             self.out = layer(self.out)
         return self.out  
         
