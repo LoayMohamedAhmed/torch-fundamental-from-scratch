@@ -7,7 +7,6 @@ class module:
     def __init__(self):
       self.train_state = True
       self._modules = {}
-      self.best_param = copy.deepcopy(self.state_dict())
 
     def train(self,mode = True):
       # traverse recursively over the modules in the tree to set their state
@@ -112,6 +111,7 @@ class module:
         print( f"total  number of trained parameters: {total_param}")
 
     def EarlyStopping(self, patience_per):
+        self.best_param = copy.deepcopy(self.state_dict())
         best_val_loss = np.inf
         stop = False
         remaining_period = patience_per
