@@ -14,11 +14,11 @@ class Sequential(module):
         # assign layers inside sequential as children of it
         for i, layer in enumerate(self.layers):
             self.add_module(str(i) , layer)
-        self.module_names = {}
+        #self.module_names = {}
         # method inherited from module to enable gradient for parameters 
-        self.enable_grad()
+        #self.enable_grad()
         #self.layer_names()
-        self.best_param = copy.deepcopy(self.state_dict())
+        #self.best_param = copy.deepcopy(self.state_dict())
        
 
     def save(self, path):
@@ -45,11 +45,11 @@ class Sequential(module):
                 
         
         
-    # def __call__(self,X):
-    #     self.out = X
-    #     for layer in self._modules().values():
-    #         self.out = layer(self.out)
-    #     return self.out  
+    def __call__(self,X):
+        self.out = X
+        for layer in self._modules().values():
+            self.out = layer(self.out)
+        return self.out  
         
 
     # def parameters(self):
@@ -85,33 +85,33 @@ class Sequential(module):
     #     display(summary)
     #     print( f"total number of parameters: {total_param}")
 
-    def total_loss(self, data):
-        total_loss = 0
-        total_images = 0
-        with torch.no_grad():
-            for images,classes in data:
-                logits = self.__call__(images)
-                loss = f.cross_entropy(logits,classes,reduction='sum')
-                total_loss+=loss.item()
-                total_images += classes.shape[0]
-            total_loss/= total_images
-        return total_loss
+    # def total_loss(self, data):
+    #     total_loss = 0
+    #     total_images = 0
+    #     with torch.no_grad():
+    #         for images,classes in data:
+    #             logits = self.__call__(images)
+    #             loss = f.cross_entropy(logits,classes,reduction='sum')
+    #             total_loss+=loss.item()
+    #             total_images += classes.shape[0]
+    #         total_loss/= total_images
+    #     return total_loss
 
-    def EarlyStopping(self, patience_per):
-        best_val_loss = np.inf
-        stop = False
-        remaining_period = patience_per
-        def early_stopping(current_val_loss):
-            # in nested function if i don't set nonlocal identifire berfore the nested variable
-            # it will treat them as local ones
-            nonlocal best_val_loss, stop, remaining_period
-            if current_val_loss < best_val_loss:
-                best_val_loss = current_val_loss
-                self.best_param = copy.deepcopy(self.state_dict())
-                remaining_period = patience_per
-            else:
-                remaining_period -= 1
-                if remaining_period == 0:
-                    stop = True
-            return stop, best_val_loss
-        return early_stopping
+    # def EarlyStopping(self, patience_per):
+    #     best_val_loss = np.inf
+    #     stop = False
+    #     remaining_period = patience_per
+    #     def early_stopping(current_val_loss):
+    #         # in nested function if i don't set nonlocal identifire berfore the nested variable
+    #         # it will treat them as local ones
+    #         nonlocal best_val_loss, stop, remaining_period
+    #         if current_val_loss < best_val_loss:
+    #             best_val_loss = current_val_loss
+    #             self.best_param = copy.deepcopy(self.state_dict())
+    #             remaining_period = patience_per
+    #         else:
+    #             remaining_period -= 1
+    #             if remaining_period == 0:
+    #                 stop = True
+    #         return stop, best_val_loss
+    #     return early_stopping

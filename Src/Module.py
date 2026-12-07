@@ -1,11 +1,13 @@
 import torch
 import numpy as np
 import pandas as pd
+import copy
 
 class module:
     def __init__(self):
       self.train_state = True
       self._modules = {}
+      self.best_param = copy.deepcopy(self.state_dict())
 
     def train(self,mode = True):
       # traverse recursively over the modules in the tree to set their state
@@ -108,3 +110,22 @@ class module:
         self.train()
         display(summary)
         print( f"total  number of trained parameters: {total_param}")
+
+    def EarlyStopping(self, patience_per):
+        best_val_loss = np.inf
+        stop = False
+        remaining_period = patience_per
+        def early_stopping(current_val_loss):
+            # in nested function if i don't set nonlocal identifire berfore the nested variable
+            # it will treat them as local ones
+            nonlocal best_val_loss, stop, remaining_period
+            if current_val_loss < best_val_loss:
+                best_val_loss = current_val_loss
+                self.best_param = copy.deepcopy(self.state_dict())
+                remaining_period = patience_per
+            else:
+                remaining_period -= 1
+                if remaining_period == 0:
+                    stop = True
+            return stop, best_val_loss
+        return early_stopping
