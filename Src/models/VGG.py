@@ -30,6 +30,6 @@ class VGG(module):
                 if batch_norm:
                     layers.extend([conv2d,BatchNorm2d(layer),ReLU()])
                 else:
-                    layers.extend([conv2d, ReLU])
+                    layers.extend([conv2d, ReLU()])
                 in_channels = layer
         return Sequential(*layers)
