@@ -11,13 +11,13 @@ class VGG(module):
         self.generator = generator
         self.backbone = self.make_layers(config , add_normlayer)
         self.GAP = Pooling2d(pool_type='GAP')
-        self.Head_classifier = Sequential([
+        self.Head_classifier = Sequential(
             Linear(in_dim = config[-1], out_dim= 500 ,bias= True, generator= generator),ReLU(),
             #Dropout(0.3),
             Linear(in_dim= 500 ,out_dim= 500 ,bias= True, generator= generator),ReLU(),
             #Dropout(0.3),
             Linear(in_dim = 500 , out_dim= 10,bias= True , generator= generator)
-        ])
+        )
     
     def make_layers(self, config , batch_norm = False):
         in_channels = 3 
