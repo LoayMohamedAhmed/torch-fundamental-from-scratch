@@ -100,7 +100,7 @@ class Pooling2d(module):
 
     def __call__(self,X):
         if self.ptype == 'GAP':
-            return X.mean(dim = (-2,-1))
+            return X.mean(dim = (-2,-1)).squeeze()
         N,C,H,W = X.shape
         X_pad = f.pad(X,(self.pad,)*4,value = 0)
         out_H = (H + 2*self.pad - self.Kh)//self.str + 1
