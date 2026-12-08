@@ -28,8 +28,8 @@ class VGG(module):
             else:
                 conv2d = Conv2d(num_filters= layer, filter_size= 3, in_channels= in_channels, padding= 1 , generator= self.generator)
                 if batch_norm:
-                    layers.extend([conv2d,BatchNorm2d(layer)])
+                    layers.extend([conv2d,BatchNorm2d(layer),ReLU()])
                 else:
-                    layers.append(conv2d)
+                    layers.extend([conv2d, ReLU])
                 in_channels = layer
         return Sequential(*layers)
