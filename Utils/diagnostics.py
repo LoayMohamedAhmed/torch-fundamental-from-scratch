@@ -101,9 +101,14 @@ def gradient_ascent(model, layer_idx,channel_idx,LR = 0.05,steps = 150, tv_weigh
 #-------------------------------------------------------------------------------------------------
 def sanity_check(data,tr_engine):
     losses  = []
+    original_params = [p.detach().clone() for p in tr_engine.model.state_dict().values()]
     for i in range(len(data['images'])):
         loss, logits = tr_engine.step(data['images'] , data['classes'])
         losses.append(loss)
+    
+    with torch.no_grad():
+        for orig_param, p in zip(original_params , tr_engine.model.state_dict().values()):
+            p.copy_(orig_param)
     plt.plot(losses)
     plt.xlabel('epochs')
     plt.ylabel('loss')
