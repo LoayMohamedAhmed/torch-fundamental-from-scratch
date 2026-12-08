@@ -18,6 +18,7 @@ class VGG(module):
             #Dropout(0.3),
             Linear(in_dim = 500 , out_dim= 10,bias= True , generator= generator)
         )
+        self.enable_grad()
     
     def make_layers(self, config , batch_norm = False):
         in_channels = 3 
