@@ -183,4 +183,5 @@ def max_lr_finder(LRs , data_lr , tr_engine, sched):
     plt.ylabel('losses')
     plt.title('learning rate VS loss')
     plt.show()
+    print(10**LRs[losses.argmin()])
     return 10**LRs[losses.argmin()]
