@@ -1,0 +1,35 @@
+from Src.Conv import Conv2d,Pooling2d
+from Src.layers import Linear, BatchNorm2d, BatchNorm,Flatten, ReLU,Dropout
+import torch
+import numpy as np
+from Src.Module import module
+from Src.containers import Sequential
+
+class VGG(module):
+    def __init__(self, config, add_normlayer = True, generator = None):
+        super().__init__()
+        self.generator = generator
+        self.backbone = self.make_layers(config , add_normlayer)
+        self.GAP = Pooling2d(pool_type='GAP')
+        self.Head_classifier = Sequential([
+            Linear(in_dim = config[-1], out_dim= 500 ,bias= True, generator= generator),ReLU(),
+            #Dropout(0.3),
+            Linear(in_dim= 500 ,out_dim= 500 ,bias= True, generator= generator),ReLU(),
+            #Dropout(0.3),
+            Linear(in_dim = 500 , out_dim= 10,bias= True , generator= generator)
+        ])
+    
+    def make_layers(self, config , batch_norm = False):
+        in_channels = 3 
+        layers = []
+        for layer in config:
+            if layer == 'M':
+                layers.append(Pooling2d(kernel_size=2,pool_type='MAX',stride=2,padding=0))
+            else:
+                conv2d = Conv2d(num_filters= layer, filter_size= 3, in_channels= in_channels, padding= 1 , generator= self.generator)
+                if batch_norm:
+                    layers.extend([conv2d,BatchNorm2d(layer)])
+                else:
+                    layers.append(conv2d)
+                in_channels = layer
+        return Sequential(*layers)

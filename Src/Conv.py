@@ -82,7 +82,7 @@ class Conv2d(module):
 
 # ---------------------------------------------------------------------------------------------------------
 class Pooling2d(module):
-    def __init__(self, kernel_size ,pool_type, stride = None, padding = 0):
+    def __init__(self, kernel_size = 0 ,pool_type = None, stride = None, padding = 0):
         super().__init__()
         if isinstance(kernel_size, int):
             self.Kh = self.Kw = kernel_size
