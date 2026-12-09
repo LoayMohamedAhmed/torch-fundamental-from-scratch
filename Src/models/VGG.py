@@ -14,10 +14,10 @@ class VGG(module):
         self.Head_classifier = Sequential(
             Linear(in_dim = config[-1], out_dim= 500 ,bias= True, generator= generator),ReLU(),
             BatchNorm(500),
-            Dropout(0.3),
+            #Dropout(0.3),
             Linear(in_dim= 500 ,out_dim= 500 ,bias= True, generator= generator),ReLU(),
             BatchNorm(500),
-            Dropout(0.3),
+            #Dropout(0.3),
             Linear(in_dim = 500 , out_dim= 10,bias= True , generator= generator)
         )
         self.to(device)
