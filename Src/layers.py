@@ -47,9 +47,10 @@ class Linear(module):
         return handler
 
     def to(self, device):
-        self.W = self.W.to(device)
-        if self.b is not None:
-            self.b = self.b.to(device)
+        with torch.no_grad():
+            self.W = self.W.to(device)
+            if self.b is not None:
+                self.b = self.b.to(device)
 
 #--------------------------------------------------------------------------------------------
 
@@ -76,6 +77,10 @@ class ReLU(module):
 
     def state_dict(self):
         return {}
+    
+    def to(self):
+        # there's no paramters to move between devices
+        pass
         
     # this function responsible for receiving hooks and assign them
     # to that layer and return a handle if you determine todelete 
@@ -100,6 +105,10 @@ class Flatten(module):
 
     def state_dict(self):
         return {}
+    
+    def to(self):
+        # there's no paramters to move between devices
+        pass
 
 #--------------------------------------------------------------------
 class Softmax(module):
@@ -115,6 +124,10 @@ class Softmax(module):
 
     def state_dict(self):
         return {}
+    
+    def to(self):
+        # there's no paramters to move between devices
+        pass
 #------------------------------------------------------------------
 class Dropout(module):
     def __init__(self,dr_rate):
@@ -148,6 +161,10 @@ class Dropout(module):
         self._forward_hooks[self._hook_id] = hook_fn
         self._hook_id += 1
         return handle_id
+    
+    def to(self):
+        # there's no paramters to move between devices
+        pass
 
 #------------------------------------------------------------------------------
 class BatchNorm2d(module):
@@ -164,10 +181,11 @@ class BatchNorm2d(module):
         self._hook_id = 0
 
     def to(self, device):
-        self.gama = self.gama.to(device)
-        self.beta = self.beta.to(device)
-        self.RAM =self.RAM.to(device)
-        self.RAS =self.RAS.to(device)
+        with torch.no_grad():
+            self.gama = self.gama.to(device)
+            self.beta = self.beta.to(device)
+            self.RAM =self.RAM.to(device)
+            self.RAS =self.RAS.to(device)
         
     def __call__(self,X):
             n = X.shape[0]
@@ -215,10 +233,11 @@ class BatchNorm(module):
         self.RAS = torch.ones((1,channel_num)) # running average standared deviation
         
     def to(self, device):
-        self.gama = self.gama.to(device)
-        self.beta = self.beta.to(device)
-        self.RAM =self.RAM.to(device)
-        self.RAS =self.RAS.to(device)
+        with torch.no_grad():
+            self.gama = self.gama.to(device)
+            self.beta = self.beta.to(device)
+            self.RAM =self.RAM.to(device)
+            self.RAS =self.RAS.to(device)
         
     def __call__(self,X):
             n = X.shape[0]

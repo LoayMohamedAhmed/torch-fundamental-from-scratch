@@ -23,9 +23,10 @@ class Conv2d(module):
         self._hook_id = 0
         
     def to(self, device):
-        self.W = self.W.to(device)
-        if self.b is not None:
-            self.b = self.b.to(device)
+        with torch.no_grad():
+            self.W = self.W.to(device)
+            if self.b is not None:
+                self.b = self.b.to(device)
 
     def __call__(self,X):
         GEMM,out_H,out_W = self.im2col(X)
@@ -125,3 +126,7 @@ class Pooling2d(module):
         elif self.ptype == 'AVG':
             out = (col.mean(dim = -1)).reshape(N,C,out_H,out_W)
         return out
+    
+    def to(self):
+        # there's no paramters to move between devices
+        pass

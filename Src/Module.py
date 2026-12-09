@@ -9,11 +9,10 @@ class module:
       self._modules = {}
       self.device = torch.device("cpu")
 
-    def _to(self,device):
+    def to(self,device):
         modules = self.module_leaf_layers().values()
         self.device = device
         for module in modules:
-          if hasattr(module,"to"):
             module.to(device)
 
     def train(self,mode = True):
@@ -130,7 +129,7 @@ class module:
         print( f"total  number of trained parameters: {total_param}")
 
     def EarlyStopping(self, patience_per):
-        self.best_param = copy.deepcopy(self.state_dict())
+        self.best_param = {k : v.detach().clone() for k, v in self.state_dict().items()}
         best_val_loss = np.inf
         stop = False
         remaining_period = patience_per
@@ -140,7 +139,7 @@ class module:
             nonlocal best_val_loss, stop, remaining_period
             if current_val_loss < best_val_loss:
                 best_val_loss = current_val_loss
-                self.best_param = copy.deepcopy(self.state_dict())
+                self.best_param = {k : v.detach().clone() for k, v in self.state_dict().items()}
                 remaining_period = patience_per
             else:
                 remaining_period -= 1
