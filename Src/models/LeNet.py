@@ -3,7 +3,7 @@ from Src.Conv import Conv2d, Pooling2d
 from Src.containers import Sequential
 from Src.Module import module
 class LeNet_5(module):
-  def __init__(self, generator = None):
+  def __init__(self,device, generator = None):
     super().__init__()
     self.backbone = Sequential(
       Conv2d(num_filters = 32, filter_size = (5,5), in_channels=3,padding = 2, bias=False, generator = generator ),
@@ -22,6 +22,7 @@ class LeNet_5(module):
       BatchNorm(84),ReLU(),
       Linear(in_dim= 84 , out_dim = 10, generator = generator )
     )
+    self.to(device)
     self.enable_grad()
 
 
