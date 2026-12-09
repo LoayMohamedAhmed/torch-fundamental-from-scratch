@@ -127,6 +127,6 @@ class Pooling2d(module):
             out = (col.mean(dim = -1)).reshape(N,C,out_H,out_W)
         return out
     
-    def to(self):
+    def to(self,device):
         # there's no paramters to move between devices
         pass

@@ -78,7 +78,7 @@ class ReLU(module):
     def state_dict(self):
         return {}
     
-    def to(self):
+    def to(self,device):
         # there's no paramters to move between devices
         pass
         
@@ -106,7 +106,7 @@ class Flatten(module):
     def state_dict(self):
         return {}
     
-    def to(self):
+    def to(self,device):
         # there's no paramters to move between devices
         pass
 
@@ -125,7 +125,7 @@ class Softmax(module):
     def state_dict(self):
         return {}
     
-    def to(self):
+    def to(self,device):
         # there's no paramters to move between devices
         pass
 #------------------------------------------------------------------
@@ -162,7 +162,7 @@ class Dropout(module):
         self._hook_id += 1
         return handle_id
     
-    def to(self):
+    def to(self,device):
         # there's no paramters to move between devices
         pass
 
