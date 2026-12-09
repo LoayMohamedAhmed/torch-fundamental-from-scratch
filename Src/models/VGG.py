@@ -13,9 +13,9 @@ class VGG(module):
         self.GAP = Pooling2d(pool_type='GAP')
         self.Head_classifier = Sequential(
             Linear(in_dim = config[-1], out_dim= 500 ,bias= True, generator= generator),ReLU(),
-            #Dropout(0.3),
+            BatchNorm(500),
             Linear(in_dim= 500 ,out_dim= 500 ,bias= True, generator= generator),ReLU(),
-            #Dropout(0.3),
+            BatchNorm(500),
             Linear(in_dim = 500 , out_dim= 10,bias= True , generator= generator)
         )
         self.to(device)
