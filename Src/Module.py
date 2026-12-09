@@ -8,7 +8,7 @@ class module:
       self.train_state = True
       self._modules = {}
 
-    def to(self,device):
+    def _to(self,device):
         modules = self.module_leaf_layers().values()
         for module in modules:
           if hasattr(module,"to"):
