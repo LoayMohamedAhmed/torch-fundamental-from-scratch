@@ -9,8 +9,9 @@ class module:
       self._modules = {}
 
     def to(self,device):
-        modules = self.module_leaf_layers()
+        _,modules = self.module_leaf_layers().items()
         for module in modules:
+          if hasattr(module,"to"):
             module.to(device)
 
     def train(self,mode = True):
