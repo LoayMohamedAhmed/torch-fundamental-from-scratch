@@ -9,7 +9,7 @@ class module:
       self._modules = {}
 
     def to(self,device):
-        _,modules = self.module_leaf_layers().items()
+        modules = self.module_leaf_layers().values()
         for module in modules:
           if hasattr(module,"to"):
             module.to(device)
