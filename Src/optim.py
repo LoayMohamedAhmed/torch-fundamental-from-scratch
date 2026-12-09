@@ -169,6 +169,8 @@ def max_lr_finder(LRs , data_lr , tr_engine, sched):
     original_param = [p.detach().clone() for p in tr_engine.model.state_dict().values()]
     for i, (images, classes) in enumerate(tqdm( data_lr , desc ="lr finder iterations")):
         sched.set_lr(10**LRs[i])
+        images = images.to(tr_engine.model.device)
+        classes = classes.to(tr_engine.model.device)
         # tr_engine return loss as float not a tensor so no need to use .item()
         loss, logits = tr_engine.step(images, classes)
         losses.append(loss)
