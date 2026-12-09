@@ -145,13 +145,14 @@ class cross_entropy_Loss:
 
 #-------------------------------------------------------------------------------------------
 
-def total_loss_accur(model , data):
+def total_loss_accur(model , data, device):
     total_loss = 0.0
     total_images = 0
     correct = 0
     model.eval()
     with torch.no_grad():
         for images,classes in data:
+             classes = classes.to(device); images = images.to(device)
              logits = model(images)
              loss = f.cross_entropy(logits,classes,reduction='sum')
              pred = torch.argmax(logits,dim = 1)
