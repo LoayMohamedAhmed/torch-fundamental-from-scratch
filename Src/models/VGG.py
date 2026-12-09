@@ -6,7 +6,7 @@ from Src.Module import module
 from Src.containers import Sequential
 
 class VGG(module):
-    def __init__(self, config, add_normlayer = True, generator = None):
+    def __init__(self, config, device, add_normlayer = True, generator = None):
         super().__init__()
         self.generator = generator
         self.backbone = self.make_layers(config , add_normlayer)
@@ -18,6 +18,7 @@ class VGG(module):
             #Dropout(0.3),
             Linear(in_dim = 500 , out_dim= 10,bias= True , generator= generator)
         )
+        self.to(device)
         self.enable_grad()
     
     def make_layers(self, config , batch_norm = False):
