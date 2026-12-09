@@ -46,6 +46,11 @@ class Linear(module):
         self._hook_id += 1
         return handler
 
+    def to(self, device):
+        self.W = self.W.to(device)
+        if self.b is not None:
+            self.b = self.b.to(device)
+
 #--------------------------------------------------------------------------------------------
 
 class ReLU(module):
@@ -80,6 +85,7 @@ class ReLU(module):
         self._forward_hooks[self._hook_id] =hook_fn
         self._hook_id+=1
         return handler
+    
 
 #-------------------------------------------------------------------
 class Flatten(module):
@@ -118,8 +124,9 @@ class Dropout(module):
         self._hook_id = 0
 
     def __call__(self , X):
+        device = X.device
         if self.train_state:
-            self.mask = torch.rand_like(X)
+            self.mask = torch.rand_like(X,device=device)
             self.out = X * self.mask/(1-self.rate)
         else:
             self.out = X
@@ -155,6 +162,12 @@ class BatchNorm2d(module):
         self.RAS = torch.ones((1,channel_num,1,1))  # running average standared deviation
         self._forward_hooks = {}
         self._hook_id = 0
+
+    def to(self, device):
+        self.gama = self.gama.to(device)
+        self.beta = self.beta.to(device)
+        self.RAM =self.RAM.to(device)
+        self.RAS =self.RAS.to(device)
         
     def __call__(self,X):
             n = X.shape[0]
@@ -200,6 +213,12 @@ class BatchNorm(module):
         self.eps = eps
         self.RAM = torch.zeros((1,channel_num)) # running average mean
         self.RAS = torch.ones((1,channel_num)) # running average standared deviation
+        
+    def to(self, device):
+        self.gama = self.gama.to(device)
+        self.beta = self.beta.to(device)
+        self.RAM =self.RAM.to(device)
+        self.RAS =self.RAS.to(device)
         
     def __call__(self,X):
             n = X.shape[0]

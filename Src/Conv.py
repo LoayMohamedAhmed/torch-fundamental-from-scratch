@@ -22,7 +22,11 @@ class Conv2d(module):
         self._forward_hooks = {}
         self._hook_id = 0
         
-    
+    def to(self, device):
+        self.W = self.W.to(device)
+        if self.b is not None:
+            self.b = self.b.to(device)
+
     def __call__(self,X):
         GEMM,out_H,out_W = self.im2col(X)
         out_flat = self.W @ GEMM

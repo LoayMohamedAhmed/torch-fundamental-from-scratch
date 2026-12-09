@@ -8,6 +8,11 @@ class module:
       self.train_state = True
       self._modules = {}
 
+    def to(self,device):
+        modules = self.module_leaf_layers()
+        for module in modules:
+            module.to(device)
+
     def train(self,mode = True):
       # traverse recursively over the modules in the tree to set their state
       def module_set_state(module):
