@@ -7,9 +7,11 @@ class module:
     def __init__(self):
       self.train_state = True
       self._modules = {}
+      self.device = torch.device("cpu")
 
     def _to(self,device):
         modules = self.module_leaf_layers().values()
+        self.device = device
         for module in modules:
           if hasattr(module,"to"):
             module.to(device)
@@ -101,7 +103,7 @@ class module:
     def summary(self,input_size):
         total_param = 0
         summary = pd.DataFrame({'Layer_type':[],'output shape':[],'#parameters':[]})
-        X = torch.rand((1,*input_size))
+        X = torch.rand((1,*input_size),device=self.device)
         self.eval()
         def recursive_summary(module , prefix = ""):
             nonlocal X , total_param

@@ -34,8 +34,8 @@ class Adams_W:
                 self.Update_to_Weight_Ratio.append([])
                 self.state[id(p)] = {
                     'step':1,
-                    'mt': torch.zeros_like(p),
-                    'st': torch.zeros_like(p)
+                    'mt': torch.zeros_like(p,device=p.device),
+                    'st': torch.zeros_like(p,device=p.device)
                 }
 
     def __call__(self):
