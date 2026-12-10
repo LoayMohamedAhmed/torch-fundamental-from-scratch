@@ -9,9 +9,9 @@ class VGG(module):
     def __init__(self, config, device, add_normlayer = True, generator = None):
         super().__init__()
         self.generator = generator
-        self.backbone = self.make_layers(config , add_normlayer)
+        self.features = self.make_layers(config , add_normlayer)
         self.GAP = Pooling2d(pool_type='GAP')
-        self.Head_classifier = Sequential(
+        self.classifier = Sequential(
             Linear(in_dim = config[-1], out_dim= 500 ,bias= True, generator= generator),ReLU(),
             BatchNorm(500),
             #Dropout(0.3),
