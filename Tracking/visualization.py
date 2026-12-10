@@ -3,6 +3,7 @@ from matplotlib import pyplot as plt
 import numpy as np
 import cv2
 from torchvision.utils import make_grid
+import torch.nn.functional as F
 
 def visualize_image(image_tensor , title):
     # to seprate the tensor from the computational graph, move it into cpu and finally remove the channel 0
@@ -20,6 +21,7 @@ def visualize_image(image_tensor , title):
 def display_layer_out(ax, layer_idx , model , image):
     
     # construct hook to capture the target layer output
+    model.eval()
     out = {}
     def hook(module,input, output):
         out['target'] = output
@@ -37,6 +39,11 @@ def display_layer_out(ax, layer_idx , model , image):
     maxs = torch.amax(images, dim = (-1,-2), keepdim=True)
     images = (images - mins)/(maxs-mins + 1e-8) # dim (C,H,W)
     images = images.unsqueeze(1) #to add a new dim which is the channel dim, new dim (C,1,H,W)
+    images = F.interpolate(
+                images,
+                scale_factor=16,
+                mode='nearest'
+            )
     # make_grid expect the image to have 4 dimentions so we add extra dimention at channel 1
     # grid will replicate the single channel we add to conver it to RGB
     grid = make_grid(images, nrow = 16) 
@@ -44,7 +51,7 @@ def display_layer_out(ax, layer_idx , model , image):
 
     ax.imshow(grid[0], cmap= 'viridis')
     ax.axis("off")
-    ax.set_title(f'{model.module_names[id(target_layer)]}\n'
+    ax.set_title(f'{model.named_module()[target_layer]}\n'
              f"activation shape {tuple(out['target'].shape)}"
              )
 
