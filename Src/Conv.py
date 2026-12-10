@@ -15,10 +15,11 @@ class Conv2d(module):
         else:
             self.Kh, self.Kw = filter_size 
         self.Kd = in_channels #kernel depth
+        self.out_channels = num_filters
         self.pad, self.str = padding, stride
         self.fan_in = self.Kw * self.Kh * self.Kd
-        self.W = torch.randn((num_filters , self.fan_in), generator= generator)*(2/self.fan_in)**0.5 #(f,C*h*W)
-        self.b = torch.zeros((num_filters,1)) if bias else None
+        self.W = torch.randn((num_filters , self.Kd , self.Kh , self.Kw), generator= generator)*(2/self.fan_in)**0.5 #(f,C*h*W)
+        self.b = torch.zeros((num_filters,)) if bias else None
         self._forward_hooks = {}
         self._hook_id = 0
         
@@ -30,7 +31,7 @@ class Conv2d(module):
 
     def __call__(self,X):
         GEMM,out_H,out_W = self.im2col(X)
-        out_flat = self.W @ GEMM
+        out_flat = self.W.reshape(self.out_channels,-1) @ GEMM
         if self.b is not None:
             out_flat += self.b
             
