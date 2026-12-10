@@ -120,6 +120,7 @@ def grad_cam(model, layer_idx, img_ , cls_idx ):
     activation = {}
     target_size = tuple(img_.shape[-2:])
     def hook(module,input,output):
+        module.enable_grad()
         activation['target'] = output
         activation['target'].retain_grad()
     handler = model.module_leaf_layers()[layer_idx].register_forward_hook(hook)
