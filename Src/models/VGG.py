@@ -6,7 +6,7 @@ from Src.Module import module
 from Src.containers import Sequential
 
 class VGG(module):
-    def __init__(self, config, device, add_normlayer = True, generator = None):
+    def __init__(self, config, device, add_normlayer = True, generator = None, pretrained_weights= None):
         super().__init__()
         self.generator = generator
         self.features = self.make_layers(config , add_normlayer)
@@ -22,7 +22,10 @@ class VGG(module):
         )
         self.to(device)
         self.enable_grad()
-    
+        if pretrained_weights is not None:
+            self.load_pretrained_backbone(pretrained_weights)
+
+            
     def make_layers(self, config , batch_norm = False):
         in_channels = 3 
         layers = []
@@ -37,3 +40,10 @@ class VGG(module):
                     layers.extend([conv2d, ReLU()])
                 in_channels = layer
         return Sequential(*layers)
+    
+    def load_pretrained_backbone(self, weights):
+        with torch.no_grad():
+            for (name,param),(t_name,t_param) in zip(self.state_dict().items(), weights.items()):
+                if 'classifier' not in t_name:
+                    param.copy_(t_param)
+                    print(f"done: {t_name} ---> {name}")
