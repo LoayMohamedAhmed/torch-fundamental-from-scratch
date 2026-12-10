@@ -32,6 +32,7 @@ class Conv2d(module):
     def __call__(self,X):
         GEMM,out_H,out_W = self.im2col(X)
         out_flat = self.W.reshape(self.out_channels,-1) @ GEMM
+        print(out_flat.shape)
         if self.b is not None:
             out_flat += self.b
             
