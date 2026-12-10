@@ -34,7 +34,7 @@ class Conv2d(module):
         out_flat = self.W.reshape(self.out_channels,-1) @ GEMM
         print(out_flat.shape)
         if self.b is not None:
-            out_flat += self.b
+            out_flat += self.b.view(-1,1)
             
         out = out_flat.reshape(self.W.shape[0],X.shape[0],out_H,out_W).permute(1,0,2,3) # shape(N,cout,H,W)
         for hook_id , hook_fn in self._forward_hooks.items():
