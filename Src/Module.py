@@ -9,6 +9,16 @@ class module:
       self._modules = {}
       self.device = torch.device("cpu")
 
+    def load_pretrained_backbone(self, weights):
+        with torch.no_grad():
+            for (name,param),(t_name,t_param) in zip(self.state_dict().items(), weights.items()):
+                if 'classifier' not in t_name:
+                    param.copy_(t_param)
+                    
+    def freeze(self,module):
+        for param in module.parameters():
+            param.requires_grad = False
+            
     def to(self,device):
         modules = self.module_leaf_layers().values()
         self.device = device

@@ -41,8 +41,4 @@ class VGG(module):
                 in_channels = layer
         return Sequential(*layers)
     
-    def load_pretrained_backbone(self, weights):
-        with torch.no_grad():
-            for (name,param),(t_name,t_param) in zip(self.state_dict().items(), weights.items()):
-                if 'classifier' not in t_name:
-                    param.copy_(t_param)
+    
