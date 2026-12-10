@@ -22,3 +22,6 @@ def read_online(url,device):
     tensor = transform(img).unsqueeze(0).to(device)
 
     return tensor
+
+def IOU(b1,b2):
+    pass
