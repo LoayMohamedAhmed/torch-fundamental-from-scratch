@@ -3,13 +3,22 @@ from torchvision import transforms
 import requests
 from io import BytesIO
 
-def read_online(url):
+def read_online(url,device):
 
     # Download image
     response = requests.get(url)
     img = Image.open(BytesIO(response.content)).convert("RGB")
 
     # Convert to tensor
-    transform = transforms.ToTensor()
+    transform = transforms.Compose([
+        transforms.Resize((32, 32)),
+        transforms.ToTensor(),
+        transforms.Normalize(
+            mean=(0.4915, 0.4824, 0.4469),
+            std=(0.2469, 0.2433, 0.2615)
+        )
+    ])
 
-    return transform(img)
+    tensor = transform(img).unsqueeze(0).to(device)
+
+    return tensor
