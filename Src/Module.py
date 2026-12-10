@@ -126,7 +126,7 @@ class module:
                 layer_type = prefix + f' ({module.__class__.__name__})'
                 dim = ' , '.join([str(X.shape[i]) for i in range(1,len(X.shape))])
                 out_shape = '(nan , ' + f'{dim}' +' )'
-                summary.loc[len(summary)] = [ layer_type ,out_shape,no_param_trained]
+                summary.loc[len(summary)] = [ layer_type ,out_shape,layer_paramters]
                 total_trained_param+= no_param_trained
                 total_param += layer_paramters
             else:
