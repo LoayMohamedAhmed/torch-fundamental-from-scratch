@@ -14,7 +14,7 @@ class module:
             for (name,param),(t_name,t_param) in zip(self.state_dict().items(), weights.items()):
                 if 'classifier' not in t_name:
                     param.copy_(t_param)
-                    
+
     def freeze(self,module):
         for param in module.parameters():
             param.requires_grad = False
@@ -110,22 +110,24 @@ class module:
         return layers
     
     def summary(self,input_size):
+        total_trained_param = 0
         total_param = 0
         summary = pd.DataFrame({'Layer_type':[],'output shape':[],'#parameters':[]})
         X = torch.rand((1,*input_size),device=self.device)
         self.eval()
         def recursive_summary(module , prefix = ""):
-            nonlocal X , total_param
+            nonlocal X , total_param, total_trained_param
             
             if len(module._modules) == 0:
                 with torch.no_grad():
                       X = module(X)
-                no_param = int(np.sum([p.numel()  for p in module.parameters() if p.requires_grad]))
+                no_param_trained = int(np.sum([p.numel()  for p in module.parameters() if p.requires_grad]))
                 layer_type = prefix + f' ({module.__class__.__name__})'
                 dim = ' , '.join([str(X.shape[i]) for i in range(1,len(X.shape))])
                 out_shape = '(nan , ' + f'{dim}' +' )'
-                summary.loc[len(summary)] = [ layer_type ,out_shape,no_param]
-                total_param+= no_param
+                summary.loc[len(summary)] = [ layer_type ,out_shape,no_param_trained]
+                total_trained_param+= no_param_trained
+                total_param += int(np.sum([p.numel()  for p in module.parameters()]))
             else:
                 layer_type = prefix + f' ({module.__class__.__name__})'
                 summary.loc[len(summary)] = [ layer_type ,' ',' ']
@@ -136,7 +138,8 @@ class module:
         recursive_summary(self,'model')
         self.train()
         display(summary)
-        print( f"total  number of trained parameters: {total_param}")
+        print( f"total  number of trained parameters: {total_trained_param}")
+        print( f"total  number of parameters: {total_param}")
 
     def EarlyStopping(self, patience_per):
         self.best_param = {k : v.detach().clone() for k, v in self.state_dict().items()}
