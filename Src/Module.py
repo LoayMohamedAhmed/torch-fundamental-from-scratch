@@ -122,12 +122,13 @@ class module:
                 with torch.no_grad():
                       X = module(X)
                 no_param_trained = int(np.sum([p.numel()  for p in module.parameters() if p.requires_grad]))
+                layer_paramters = int(np.sum([p.numel()  for p in module.parameters()]))
                 layer_type = prefix + f' ({module.__class__.__name__})'
                 dim = ' , '.join([str(X.shape[i]) for i in range(1,len(X.shape))])
                 out_shape = '(nan , ' + f'{dim}' +' )'
                 summary.loc[len(summary)] = [ layer_type ,out_shape,no_param_trained]
                 total_trained_param+= no_param_trained
-                total_param += int(np.sum([p.numel()  for p in module.parameters()]))
+                total_param += layer_paramters
             else:
                 layer_type = prefix + f' ({module.__class__.__name__})'
                 summary.loc[len(summary)] = [ layer_type ,' ',' ']
