@@ -25,7 +25,7 @@ class VGG(module):
         if pretrained_weights is not None:
             self.load_pretrained_backbone(pretrained_weights)
 
-            
+
     def make_layers(self, config , batch_norm = False):
         in_channels = 3 
         layers = []
@@ -46,4 +46,3 @@ class VGG(module):
             for (name,param),(t_name,t_param) in zip(self.state_dict().items(), weights.items()):
                 if 'classifier' not in t_name:
                     param.copy_(t_param)
-                    print(f"done: {t_name} ---> {name}")
